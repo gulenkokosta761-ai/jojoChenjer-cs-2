@@ -1,6 +1,5 @@
-const { app, BrowserWindow, globalShortcut, shell } = require("electron");
+const { app, BrowserWindow, globalShortcut, shell, ipcMain } = require("electron");
 const path = require("node:path");
-const { ipcMain } = require("electron");
 let win;
 function createWindow() {
   win = new BrowserWindow({width:1440,height:920,minWidth:900,minHeight:640,
@@ -13,7 +12,7 @@ function createWindow() {
   });
   win.on("closed",()=>{win=null;});
 }
-app.whenReady().then(()=>{
+ipcMain.handle("open-inspect", async (_event, url) => {\n  const valid = typeof url === "string" && /^steam:\\/\\/rungame\\/730\\/76561202255233023\\/\\+csgo_econ_action_preview%20S\\d+A\\d+D\\d+(?:%[0-9a-fA-F]{2})*$/i.test(url);\n  if (!valid) return { ok: false };\n  await shell.openExternal(url);\n  return { ok: true };\n});\napp.whenReady().then(()=>{
   createWindow();
   globalShortcut.register("Insert",()=>{
     if(!win)return;
