@@ -1,10 +1,11 @@
 const { app, BrowserWindow, globalShortcut, shell } = require("electron");
 const path = require("node:path");
+const { ipcMain } = require("electron");
 let win;
 function createWindow() {
   win = new BrowserWindow({width:1440,height:920,minWidth:900,minHeight:640,
     title:"jojoCHENDGER — CS2 Winter Preview",backgroundColor:"#08111c",autoHideMenuBar:true,
-    webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true}});
+    webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true,preload:path.join(__dirname,"preload.js")}});
   win.loadFile(path.join(__dirname,"index.html"));
   win.webContents.setWindowOpenHandler(({url}) => {
     if(url.startsWith("https://")) shell.openExternal(url);
