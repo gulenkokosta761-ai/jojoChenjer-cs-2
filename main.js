@@ -12,7 +12,13 @@ function createWindow() {
   });
   win.on("closed",()=>{win=null;});
 }
-ipcMain.handle("open-inspect", async (_event, url) => {\n  const valid = typeof url === "string" && /^steam:\\/\\/rungame\\/730\\/76561202255233023\\/\\+csgo_econ_action_preview%20S\\d+A\\d+D\\d+(?:%[0-9a-fA-F]{2})*$/i.test(url);\n  if (!valid) return { ok: false };\n  await shell.openExternal(url);\n  return { ok: true };\n});\napp.whenReady().then(()=>{
+ipcMain.handle("open-inspect", async (_event, url) => {
+  const valid = typeof url === "string" && /^steam:\/\/rungame\/730\/76561202255233023\/\+csgo_econ_action_preview%20S\d+A\d+D\d+(?:%[0-9a-fA-F]{2})*$/i.test(url);
+  if (!valid) return { ok: false };
+  await shell.openExternal(url);
+  return { ok: true };
+});
+app.whenReady().then(()=>{
   createWindow();
   globalShortcut.register("Insert",()=>{
     if(!win)return;
